@@ -1,0 +1,11 @@
+input:
+["Trie","insert","search","search","startsWith","insert","search"]
+[[],["apple"],["apple"],["app"],["app"],["app"],["app"]]
+output:
+[null, null, true, false, true, null, true]
+
+input:
+["Trie","insert","search","startsWith","search"]
+[[],["a"],["b"],["a"],["a"]]
+output:
+[null,null,false,true,true]
