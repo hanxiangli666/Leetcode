@@ -1,0 +1,17 @@
+input:
+["MyCalendar","book","book","book"]
+[[],[10,20],[15,25],[20,30]]
+output:
+[null, true, false, true]
+
+input:
+["MyCalendar","book","book","book","book"]
+[[],[47,50],[33,41],[39,45],[25,32]]
+output:
+[null,true,true,false,true]
+
+input:
+["MyCalendar","book","book","book"]
+[[],[10,20],[5,10],[20,21]]
+output:
+[null,true,true,true]
