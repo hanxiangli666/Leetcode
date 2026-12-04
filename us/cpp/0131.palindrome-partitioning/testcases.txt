@@ -1,0 +1,14 @@
+input:
+"aab"
+output:
+[["a","a","b"],["aa","b"]]
+
+input:
+"a"
+output:
+[["a"]]
+
+input:
+"aba"
+output:
+[["a","b","a"],["aba"]]
