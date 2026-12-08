@@ -1,0 +1,11 @@
+input:
+["Solution","getRandom","getRandom"]
+[[[7]],[],[]]
+output:
+[null,7,7]
+
+input:
+["Solution","getRandom","getRandom","getRandom"]
+[[[-4]],[],[],[]]
+output:
+[null,-4,-4,-4]
