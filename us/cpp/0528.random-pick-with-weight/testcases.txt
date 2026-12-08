@@ -1,0 +1,11 @@
+input:
+["Solution","pickIndex"]
+[[[1]],[]]
+output:
+[null,0]
+
+input:
+["Solution","pickIndex","pickIndex","pickIndex"]
+[[[7]],[],[],[]]
+output:
+[null,0,0,0]
