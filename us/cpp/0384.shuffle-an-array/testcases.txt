@@ -1,0 +1,11 @@
+input:
+["Solution","shuffle","reset","shuffle"]
+[[[5]],[],[],[]]
+output:
+[null,[5],[5],[5]]
+
+input:
+["Solution","reset","shuffle","reset"]
+[[[-3]],[],[],[]]
+output:
+[null,[-3],[-3],[-3]]
