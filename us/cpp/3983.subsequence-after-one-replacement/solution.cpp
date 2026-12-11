@@ -8,59 +8,35 @@ using namespace std;
 
 // @lc code=begin
 
-// 由中文站已通过解法迁移至美国站，迁移日期：2026-11-07。
-// 原题：https://leetcode.cn/problems/subsequence-after-one-replacement/
-// 原 Accepted 提交：https://leetcode.cn/submissions/detail/734138157/
-// 此提交为历史解法迁移，重新练习与比赛成绩单独记录。
-
+// 前后缀贪心：pre[i] = s[0..i) 贪心匹配后在 t 中用到的下一个位置；
+// suf[i] = s[i..) 从右往左贪心匹配时最左的起点。替换 s[i] 时，只要
+// pre[i] < suf[i+1]，中间就至少留出一个 t 字符给被替换的位置。
 class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
-        int sLen = s.size();
-        int tLen = t.size();
+        int n = s.size(), m = t.size();
+        if (n > m) return false;
 
-        if (sLen > tLen) return false;
+        vector<int> pre(n + 1, m + 1);
+        pre[0] = 0;
+        for (int i = 0, j = 0; i < n; i++, j++) {
+            while (j < m && t[j] != s[i]) j++;
+            if (j == m) break;
+            pre[i + 1] = j + 1;
+        }
+        if (pre[n] <= m) return true;
 
-        vector<int> leftEnd(sLen + 1, tLen + 1);
-        leftEnd[0] = 0;
-
-        int tPos = 0;
-
-        for (int sPos = 0; sPos < sLen; sPos++) {
-            while (tPos < tLen && t[tPos] != s[sPos]) {
-                tPos++;
-            }
-
-            if (tPos == tLen) break;
-
-            leftEnd[sPos + 1] = tPos + 1;
-            tPos++;
+        vector<int> suf(n + 1, -1);
+        suf[n] = m;
+        for (int i = n - 1, j = m - 1; i >= 0; i--, j--) {
+            while (j >= 0 && t[j] != s[i]) j--;
+            if (j < 0) break;
+            suf[i] = j;
         }
 
-        if (leftEnd[sLen] <= tLen) return true;
-
-        vector<int> rightStart(sLen + 1, -1);
-        rightStart[sLen] = tLen;
-
-        tPos = tLen - 1;
-
-        for (int sPos = sLen - 1; sPos >= 0; sPos--) {
-            while (tPos >= 0 && t[tPos] != s[sPos]) {
-                tPos--;
-            }
-
-            if (tPos < 0) break;
-
-            rightStart[sPos] = tPos;
-            tPos--;
+        for (int i = 0; i < n; i++) {
+            if (pre[i] < suf[i + 1]) return true;
         }
-
-        for (int replaceIndex = 0; replaceIndex < sLen; replaceIndex++) {
-            if (leftEnd[replaceIndex] < rightStart[replaceIndex + 1]) {
-                return true;
-            }
-        }
-
         return false;
     }
 };
