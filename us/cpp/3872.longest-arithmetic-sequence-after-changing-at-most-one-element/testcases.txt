@@ -1,0 +1,9 @@
+input:
+[9,7,5,10,1]
+output:
+5
+
+input:
+[1,2,6,7]
+output:
+3
