@@ -1,0 +1,9 @@
+input:
+60
+output:
+"Red"
+
+input:
+5
+output:
+"Invalid"
